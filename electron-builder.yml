@@ -1,0 +1,25 @@
+appId: com.tern.desktop
+productName: TERN
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  executableName: TERN
+  artifactName: TERN-${version}-setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TERN
+  deleteAppDataOnUninstall: false
+  include: build/uninstaller.nsh

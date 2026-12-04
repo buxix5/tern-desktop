@@ -1,0 +1,16 @@
+node_modules/
+out/
+dist/
+data/
+.dl/
+shots/
+*.log
+*.tsbuildinfo
+.DS_Store
+.selftest-*.png
+
+# 本地引擎与模型不入库（体积大，由应用/脚本下载）
+engines/
+models/
+*.part
+*.part.s*
