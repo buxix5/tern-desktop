@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="design/out/logo.png" alt="TERN Logo" width="120" />
+<img src="build/icon.png" alt="TERN Logo" width="112" />
 
 # TERN Desktop
 
@@ -38,6 +38,24 @@
 
 ---
 
+## 界面预览
+
+| 对话 · 深色 | 对话 · 浅色 |
+|---|---|
+| ![对话 · 深色](docs/screenshots/chat-dark.png) | ![对话 · 浅色](docs/screenshots/chat-light.png) |
+
+| 推理引擎 | 本地生图 |
+|---|---|
+| ![推理引擎](docs/screenshots/engines.png) | ![本地生图](docs/screenshots/image-gen.png) |
+
+<p align="center">
+  <img src="docs/screenshots/settings-inference.png" alt="设置 · 推理与虚拟上下文" width="1000" />
+</p>
+
+> 界面截图来自 v0.1.0（Windows 11 · 深色 / 浅色主题）。
+
+---
+
 ## 界面与主题（Tern Glass）
 
 采用 **68px 图标导航栏 + 300px 会话面板 + 对话主区** 三栏布局，侧栏可收起进入全宽专注模式；**模型 / 知识库 / 生图 / 翻译** 拥有独立侧栏页面。
@@ -51,7 +69,7 @@
 | **简约 · 黑** | 纯黑底色、细描边、无模糊无投影 |
 | **简约 · 白** | 纯白底色、细描边、无模糊无投影 |
 
-> 设计系统原稿与预览见 [design/out/overview1.png](design/out/overview1.png)、[design/out/overview2.png](design/out/overview2.png) 及三套概念稿（`A.png` / `B.png` / `C.png`）。
+> 设计系统与预览：[overview1.png](design/out/overview1.png) · [overview2.png](design/out/overview2.png) · 标识方案 [logo.png](design/out/logo.png) · 三套概念稿 [A](design/out/A.png) / [B](design/out/B.png) / [C](design/out/C.png)。
 
 ---
 
@@ -145,6 +163,7 @@ node scripts/fetch-engine.ts model [url]
 ```text
 ├── build/                 # 应用图标与 NSIS 卸载脚本
 ├── design/                # 设计系统源码与渲染图稿
+├── docs/                  # README 界面截图与预览资源
 ├── locales/               # 多语言翻译资源（7 种语言）
 ├── scripts/               # 引擎/模型下载 CLI、图标与 i18n 工具脚本
 ├── src/
@@ -169,6 +188,24 @@ node scripts/fetch-engine.ts model [url]
 
 ---
 
+## 已知限制
+
+- **显存**：在 8 GB 显存的笔记本上，27B 级三值模型建议使用 4K 上下文；更高上下文需要启用 KV 量化，或允许部分层 offload 到 CPU。
+- **三值模型兼容性**：`TQ1_0` / `TQ2_0` / `PTQ1_0` / `PQ2_0` 需要匹配的 llama.cpp / PrismML 构建；部分社区转换模型可能缺少张量而无法加载。
+- **模型权重**：安装包不附带模型，请在模型页下载或导入本地 `.gguf`；各模型权重遵循其自身许可证。
+- **生图与翻译**：速度取决于 CPU / GPU 后端，首次加载模型通常需要数十秒。
+
+---
+
+## 反馈与贡献
+
+- 遇到问题或有功能建议，欢迎提交 [Issue](https://github.com/buxix5/tern-desktop/issues)。
+- 提交 Pull Request 前建议先开 Issue 讨论，保持改动聚焦、便于审查。
+
+> 如果 TERN 对你有帮助，欢迎点一个 ⭐ Star。
+
+---
+
 ## 开源许可
 
-本项目基于 [Apache-2.0](LICENSE) 协议开源。
+本项目以 [Apache-2.0](LICENSE) 协议开源。安装包不包含模型权重；llama.cpp、stable-diffusion.cpp、PrismML 等第三方组件与各模型权重分别遵循其自身许可证。
