@@ -4,6 +4,7 @@
 
 # TERN Desktop
 
+
 **一站式 Windows 本地 AI 平台 · 完全离线 · 数据不出电脑 · 开源**
 
 [![Release](https://img.shields.io/github/v/release/buxix5/tern-desktop?include_prereleases&style=flat-square)](https://github.com/buxix5/tern-desktop/releases)
@@ -13,7 +14,7 @@
 
 </div>
 
->
+>   该项目尝试为目的创建，存在更多问题
 > 桌面版专为 Windows PC 打造，提供多后端自动选择、GPU 实时监控、系统托盘 + 全局热键速问窗、**三值量化模型（TQ1_0 / TQ2_0 / PTQ1_0 / PQ2_0）**、本地生图、知识库 RAG 与 MCP 工具生态。
 
 ---
@@ -223,12 +224,6 @@ node scripts/fetch-engine.ts model [url]
 
 ---
 
-## 反馈与贡献
-
-- 遇到问题或有功能建议，欢迎提交 [Issue](https://github.com/buxix5/tern-desktop/issues)。
-- 提交 Pull Request 前建议先开 Issue 讨论，保持改动聚焦、便于审查。
-
-> 如果 TERN 对你有帮助，欢迎点一个 ⭐ Star。
 
 ---
 
